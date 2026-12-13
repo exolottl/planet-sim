@@ -1,0 +1,210 @@
+# Default simulation parameters. Every rate the engine uses lives here, not in code.
+# Units: tiles, days (360 per year), food units. Hunger, thirst, energy and health run from 0 to 1.
+
+[world]
+width = 128
+height = 128
+# Size of the coarsest noise cell, in tiles. Larger means bigger continents and lakes.
+noise_scale = 32.0
+octaves = 4
+# Elevation thresholds (elevation is 0..1).
+water_level = 0.40
+stone_level = 0.72
+mountain_level = 0.80
+# Moisture thresholds (moisture is 0..1), for land below stone_level.
+forest_moisture = 0.58
+fertile_moisture = 0.45
+# Moisture noise cell size as a share of noise_scale, and amplitude kept per noise octave.
+moisture_scale = 0.75
+persistence = 0.5
+
+[resources]
+# Wild food a tile holds at most, and the share of that cap it regrows per day.
+grass_food_cap = 4.0
+fertile_food_cap = 8.0
+forest_food_cap = 3.0
+wild_food_regrow = 0.02
+# Wood a forest tile holds at most, and the share of that cap it regrows per day.
+forest_wood_cap = 30.0
+forest_wood_regrow = 0.0005
+# Days before a cleared tile turns back into young forest.
+cleared_regrow_days = 1800
+# Food added to a farm plot's growing crop per day of work, and the share of the growing crop that
+# ripens per day (1/60 means crops take about two months).
+farm_yield_per_work = 4.0
+farm_ripen_rate = 0.0167
+# Wood a regrown forest starts with (share of cap), and the wood level below which a cut tile is cleared.
+regrown_wood_share = 0.2
+cleared_below = 0.01
+
+[citizens]
+settlers = 50
+landing_radius = 4
+start_age_min = 18
+start_age_max = 30
+start_food = 8.0
+start_water = 2.0
+adult_age = 16
+# Children younger than this follow a parent and are fed and watered by their household.
+independent_age = 10
+fertile_age_min = 16
+fertile_age_max = 45
+partner_age_max = 50
+# Tiles a citizen walks per day.
+move_tiles_per_day = 4
+# How far a citizen looks for food, water, wood, farm land, hut sites and partners.
+search_radius = 10
+# Water is worth a longer walk than food or wood.
+water_search_radius = 20
+partner_radius = 12
+neighbour_radius = 3
+
+[needs]
+hunger_per_day = 0.2
+thirst_per_day = 0.25
+# Hunger removed by eating one food unit; citizens eat when hunger reaches eat_at.
+meal_satiation = 0.5
+eat_at = 0.5
+max_meals_per_day = 2
+# Thirst is reset by drinking; a citizen drinks carried water at drink_at.
+drink_at = 0.3
+water_carry = 3.0
+# A citizen fetches water when household water (in hand plus the home hut's store) falls below
+# water_low per person it waters (itself plus dependents).
+water_low = 2.0
+# Children eat this share of an adult's meal.
+child_meal_share = 0.5
+# Health lost per day while hunger or thirst is at 1, and regained per day while both are below 0.5.
+starve_damage = 0.05
+thirst_damage = 0.2
+health_regen = 0.03
+regen_below = 0.5
+energy_per_work = 0.15
+energy_rest_home = 0.5
+energy_rest_away = 0.3
+rest_below = 0.25
+
+[work]
+forage_per_day = 2.5
+forage_min_food = 0.5
+chop_per_day = 5.0
+hut_wood = 12.0
+hut_build_days = 4
+# Food a citizen keeps in hand; the rest goes into the home hut's store when at home.
+carry_keep = 6.0
+# Days of food a citizen wants in reserve, at Time = -1 and at Time = +1 (linear in between).
+reserve_days_present = 4.0
+reserve_days_future = 30.0
+# Hut site choice: weight on huts nearby (within 3 tiles) versus distance to water.
+hut_cluster_weight = 1.0
+hut_water_weight = 3.0
+hut_crowd_max = 8
+# Hut site search: radius around the builder (or its farm), radius in which nearby huts count, the farthest
+# a hut may be from water (sites beyond it are never used), and the penalty per tile of distance.
+hut_search_radius = 6
+hut_cluster_radius = 3
+hut_water_search = 8
+hut_distance_weight = 0.05
+# Hut clustering weight = hut_coop_base + (1 - hut_coop_base) * (Others + 1) / 2.
+hut_coop_base = 0.5
+# At home, a citizen with less than carry_keep * carry_refill food takes some from the store.
+carry_refill = 0.5
+# A household (citizen plus partner) builds a hut only once its food surplus reaches this: food gathered
+# (foraged or harvested) minus food its members and the children they feed ate, never below 0 (Pranav,
+# 2026-12-13: settling comes from any food surplus). Until then it camps. The hut goes near the household's
+# farm if it has one.
+hut_min_surplus = 300.0
+# Water a household member hauls home on each trip, on top of its own carry, and the most a hut stores.
+# Members drink from the hut store wherever they are, like the food store.
+hut_water_haul = 10.0
+hut_water_cap = 40.0
+
+[values]
+# Self axis: probability per day of giving surplus food to a hungry neighbour, at Self = +1.
+# It scales linearly to 0 at Self = -1.
+share_max_prob = 0.8
+share_surplus = 4.0
+share_amount = 2.0
+share_hungry_at = 0.6
+# Others axis: probability per day a starving citizen takes food from a neighbour's hut, at Others = -1.
+# It scales linearly to 0 at Others = +1.
+theft_max_prob = 0.6
+theft_starving_at = 0.8
+theft_amount = 2.0
+# How far a starving citizen looks for a neighbour's hut to take from.
+theft_radius = 6
+# Self axis: probability per day that the nearest adult with a home takes in an orphan with no grown
+# member in its home, at Self = +1 (linear to 0 at Self = -1). Searched within citizens.partner_radius.
+adopt_max_prob = 0.5
+# Nature axis: a citizen stops cutting a forest tile when its wood falls to
+# cap * max(0, Nature) * steward_floor. Exploiters (Nature <= 0) cut it to nothing.
+steward_floor = 0.8
+# Time axis: weight on farming versus foraging. Farm score = need * (farm_base + farm_time * t),
+# forage score = need * (forage_base - forage_time * t), with t = (Time + 1) / 2.
+farm_base = 0.3
+farm_time = 0.9
+forage_base = 1.0
+forage_time = 0.5
+
+[life]
+# Births per year for a fed, partnered, fertile woman, and the gap after a birth.
+fertility_per_year = 0.35
+birth_gap_days = 720
+homeless_fertility = 0.3
+partner_prob_per_day = 0.05
+# Old-age hazard per year = gompertz_a * exp(gompertz_b * age).
+gompertz_a = 0.0005
+gompertz_b = 0.085
+# Other deaths (accidents, disease) per year, all ages.
+other_death_per_year = 0.004
+# No conception at or above this hunger. Newborns start at newborn_hunger. Share of births that are girls.
+birth_max_hunger = 0.6
+newborn_hunger = 0.2
+female_share = 0.5
+
+[ai]
+# Utility scores in Sim::decide. Each action's score (highest wins; ties go to the order listed):
+#   water  = water_base + water_thirst * thirst                        (when carried water is low)
+#   forage = need * (forage_base - forage_time * t) + forage_hunger * hunger + forage_floor
+#   farm   = need * (farm_base + farm_time * t) * (1 - farm_hunger_damp * hunger)
+#   chop   = (chop_base + chop_time * t) * (1 - chop_need_damp * need) * (1 - chop_hunger_damp * hunger)
+#   build  = build_base * (1 - build_hunger_damp * hunger)
+# t = (Time + 1) / 2; need = how far food in hand plus home store falls short of the wanted reserve.
+water_base = 0.6
+water_thirst = 1.0
+forage_hunger = 0.5
+forage_floor = 0.05
+farm_hunger_damp = 1.0
+chop_base = 0.3
+chop_time = 0.5
+chop_need_damp = 0.5
+chop_hunger_damp = 1.0
+build_base = 0.9
+build_hunger_damp = 0.5
+# Urgent needs end a multi-day task: no household water (in hand plus hut store) and thirst at
+# interrupt_thirst (or children to water), no food and hunger at interrupt_hunger, or energy below
+# needs.rest_below. interrupt_thirst = 0 means an empty household goes for water at once, before a walk
+# to water can outlast the citizen's thirst.
+interrupt_thirst = 0.0
+interrupt_hunger = 0.7
+
+[landing]
+# Random tiles tried; radius scored around each; weights per fertile and grassland tile; water must be
+# within water_within tiles and forest within radius; forest tiles counted up to forest_cap.
+tries = 2000
+radius = 5
+fertile_weight = 2.0
+grass_weight = 1.0
+water_within = 3
+forest_cap = 20
+# Tries to place each settler on a walkable tile near the site.
+spot_tries = 50
+
+[settlements]
+# A settlement is min_huts or more huts linked by gaps of at most link_gap tiles (Chebyshev).
+link_gap = 2
+min_huts = 5
+
+[output]
+# Full engine state goes into run.sqlite every snapshot_years, for `planet resume`.
+snapshot_years = 10

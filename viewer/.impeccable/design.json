@@ -1,0 +1,588 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T15:07:57+00:00",
+  "title": "Design System: Planet viewer",
+  "extensions": {
+    "colorMeta": {
+      "emerald": {
+        "role": "primary",
+        "displayName": "Emerald",
+        "canonical": "#1f6f4a",
+        "purpose": "Pressable controls and the current year only.",
+        "tonalRamp": [
+          "#1a3227",
+          "#235c42",
+          "#289060",
+          "#34bb7d",
+          "#58d098",
+          "#87deb6",
+          "#c0e7d5",
+          "#eef6f3"
+        ]
+      },
+      "emerald-deep": {
+        "role": "primary",
+        "displayName": "Emerald Deep",
+        "canonical": "#185c3d",
+        "purpose": "Primary button hover.",
+        "tonalRamp": [
+          "#1a3327",
+          "#225e42",
+          "#269261",
+          "#32be7e",
+          "#55d399",
+          "#86dfb6",
+          "#bfe8d5",
+          "#eef6f3"
+        ]
+      },
+      "mint": {
+        "role": "primary",
+        "displayName": "Mint",
+        "canonical": "#cfe6d7",
+        "purpose": "Text selection only.",
+        "tonalRamp": [
+          "#202d24",
+          "#30503b",
+          "#3f7953",
+          "#529e6c",
+          "#72b68a",
+          "#9acbab",
+          "#c9dfd0",
+          "#f0f4f2"
+        ]
+      },
+      "ivory-ground": {
+        "role": "neutral",
+        "displayName": "Ivory Ground",
+        "canonical": "#f1eee5",
+        "purpose": "Page behind the cards.",
+        "tonalRamp": [
+          "#2d2920",
+          "#4f4730",
+          "#776a40",
+          "#9c8a54",
+          "#b4a474",
+          "#c9be9c",
+          "#ded9c9",
+          "#f4f3f0"
+        ]
+      },
+      "ivory-surface": {
+        "role": "neutral",
+        "displayName": "Ivory Surface",
+        "canonical": "#fbfaf6",
+        "purpose": "Cards, controls, chips, floating panels.",
+        "tonalRamp": [
+          "#2e2b1e",
+          "#534c2c",
+          "#7f7138",
+          "#a6944a",
+          "#bdad6b",
+          "#d0c495",
+          "#e1dcc6",
+          "#f5f4f0"
+        ]
+      },
+      "ivory-sunk": {
+        "role": "neutral",
+        "displayName": "Ivory Sunk",
+        "canonical": "#ebe7dc",
+        "purpose": "Segment track, row hover, meter track.",
+        "tonalRamp": [
+          "#2c2921",
+          "#4e4632",
+          "#756743",
+          "#998757",
+          "#b1a277",
+          "#c7bc9e",
+          "#ddd8ca",
+          "#f4f3f0"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e1dccf",
+        "purpose": "1px borders, gridlines, dividers.",
+        "tonalRamp": [
+          "#2b2821",
+          "#4c4534",
+          "#716547",
+          "#94845c",
+          "#ad9f7b",
+          "#c4baa1",
+          "#dcd7cc",
+          "#f4f3f1"
+        ]
+      },
+      "forest-ink": {
+        "role": "neutral",
+        "displayName": "Forest Ink",
+        "canonical": "#1f2a24",
+        "purpose": "Primary text, figure outlines.",
+        "tonalRamp": [
+          "#232926",
+          "#38473f",
+          "#4e6a5b",
+          "#668a76",
+          "#84a492",
+          "#a7beb1",
+          "#ced9d3",
+          "#f1f3f2"
+        ]
+      },
+      "moss-muted": {
+        "role": "neutral",
+        "displayName": "Moss Muted",
+        "canonical": "#5f675f",
+        "purpose": "Secondary text, axis titles.",
+        "tonalRamp": [
+          "#252725",
+          "#3e423e",
+          "#586058",
+          "#737d73",
+          "#909890",
+          "#afb6af",
+          "#d2d5d2",
+          "#f2f3f2"
+        ]
+      },
+      "on-emerald": {
+        "role": "neutral",
+        "displayName": "On Emerald",
+        "canonical": "#ffffff",
+        "purpose": "Text on the primary button.",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#5c5c5c",
+          "#787878",
+          "#949494",
+          "#b2b2b2",
+          "#d4d4d4",
+          "#f2f2f2"
+        ]
+      },
+      "famine-red": {
+        "role": "data",
+        "displayName": "Famine Red",
+        "canonical": "#b4232c",
+        "purpose": "Need ramp worst end; error titles; starvation ticks.",
+        "tonalRamp": [
+          "#34181a",
+          "#621d22",
+          "#9a1e26",
+          "#c92731",
+          "#dc4c55",
+          "#e67f85",
+          "#ebbcbf",
+          "#f7eeee"
+        ]
+      },
+      "deep-water": {
+        "role": "data",
+        "displayName": "Deep Water",
+        "canonical": "#1f7f9c",
+        "purpose": "Open sea; map card background.",
+        "tonalRamp": [
+          "#182e34",
+          "#1e5262",
+          "#1e7d99",
+          "#28a3c8",
+          "#4cbadb",
+          "#7fcee6",
+          "#bce0eb",
+          "#eef5f7"
+        ]
+      },
+      "shallows": {
+        "role": "data",
+        "displayName": "Shallows",
+        "canonical": "#3fc1b0",
+        "purpose": "Water near land.",
+        "tonalRamp": [
+          "#1b312e",
+          "#265a53",
+          "#2d8b7e",
+          "#3bb5a5",
+          "#5dcbbc",
+          "#8bdacf",
+          "#c2e5e1",
+          "#eff6f5"
+        ]
+      },
+      "grassland": {
+        "role": "data",
+        "displayName": "Grassland",
+        "canonical": "#86b84e",
+        "purpose": "Tile base.",
+        "tonalRamp": [
+          "#272f1d",
+          "#41562a",
+          "#5e8335",
+          "#7bab45",
+          "#96c266",
+          "#b4d392",
+          "#d4e2c5",
+          "#f2f5ef"
+        ]
+      },
+      "fertile": {
+        "role": "data",
+        "displayName": "Fertile",
+        "canonical": "#a6cc55",
+        "purpose": "Tile base.",
+        "tonalRamp": [
+          "#2a321b",
+          "#4a5b24",
+          "#6e8d2a",
+          "#8fb837",
+          "#a9ce5a",
+          "#c1dc89",
+          "#dae6c1",
+          "#f4f6ee"
+        ]
+      },
+      "forest": {
+        "role": "data",
+        "displayName": "Forest",
+        "canonical": "#3d7a3a",
+        "purpose": "Tile base.",
+        "tonalRamp": [
+          "#1f2e1f",
+          "#2f522e",
+          "#3e7c3b",
+          "#51a24d",
+          "#71ba6e",
+          "#9ace97",
+          "#c8e0c7",
+          "#f0f5f0"
+        ]
+      },
+      "stone": {
+        "role": "data",
+        "displayName": "Stone",
+        "canonical": "#b3ab98",
+        "purpose": "Tile base.",
+        "tonalRamp": [
+          "#292823",
+          "#474338",
+          "#6a614e",
+          "#8a7f66",
+          "#a49a84",
+          "#beb7a7",
+          "#d9d6ce",
+          "#f3f3f1"
+        ]
+      },
+      "mountain": {
+        "role": "data",
+        "displayName": "Mountain",
+        "canonical": "#7d756a",
+        "purpose": "Tile base.",
+        "tonalRamp": [
+          "#282725",
+          "#44403c",
+          "#635d54",
+          "#82796e",
+          "#9d958b",
+          "#b9b3ac",
+          "#d7d4d1",
+          "#f3f2f2"
+        ]
+      },
+      "farm": {
+        "role": "data",
+        "displayName": "Farm",
+        "canonical": "#d8b75a",
+        "purpose": "Tile base.",
+        "tonalRamp": [
+          "#332c19",
+          "#5f4f20",
+          "#947723",
+          "#c29b2e",
+          "#d6b352",
+          "#e2c983",
+          "#e9debe",
+          "#f7f4ee"
+        ]
+      },
+      "cleared": {
+        "role": "data",
+        "displayName": "Cut Forest",
+        "canonical": "#b09a68",
+        "purpose": "Tile base.",
+        "tonalRamp": [
+          "#2d2920",
+          "#504630",
+          "#79673f",
+          "#9d8652",
+          "#b5a172",
+          "#cabc9b",
+          "#dfd8c9",
+          "#f4f3f0"
+        ]
+      },
+      "parchment-white": {
+        "role": "data",
+        "displayName": "Parchment White",
+        "canonical": "#fffbf0",
+        "purpose": "Settlement rings, leader lines, homeless figures only.",
+        "tonalRamp": [
+          "#3b3011",
+          "#73580d",
+          "#b88700",
+          "#f0b000",
+          "#ffc629",
+          "#ffd666",
+          "#f6e4b1",
+          "#f9f6eb"
+        ]
+      },
+      "need-fine": {
+        "role": "data",
+        "displayName": "Need Fine",
+        "canonical": "#9fd3ea",
+        "purpose": "Need ramp fine end.",
+        "tonalRamp": [
+          "#192b34",
+          "#1f4c60",
+          "#217397",
+          "#2b96c5",
+          "#4faed9",
+          "#81c5e4",
+          "#bddcea",
+          "#eef4f7"
+        ]
+      },
+      "need-mid": {
+        "role": "data",
+        "displayName": "Need Mid",
+        "canonical": "#f2a531",
+        "purpose": "Need ramp midpoint.",
+        "tonalRamp": [
+          "#392a14",
+          "#6d4913",
+          "#ad6c0b",
+          "#e18d0e",
+          "#f2a736",
+          "#f6c06f",
+          "#f2dab5",
+          "#f8f3ec"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "year": {
+        "displayName": "Year",
+        "purpose": "The big emerald current year in the scrubber.",
+        "decision": "Display face: Alegreya Bold 700 (SIL OFL 1.1), self-hosted latin woff2, brand, card titles and year only. Approved 2026-12-13."
+      },
+      "stat": {
+        "displayName": "Stat",
+        "purpose": "Year-card numbers."
+      },
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "Wordmark beside the planet glyph."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Root size; controls inherit it."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Notes, keys, callouts, readouts, legend rows."
+      },
+      "axis": {
+        "displayName": "Axis",
+        "purpose": "Chart axis titles and legend column heads."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 1px 2px rgb(31 42 36 / 0.05), 0 6px 20px rgb(31 42 36 / 0.07)",
+        "purpose": "Cards, map key, tips, status card (--shadow)."
+      },
+      {
+        "name": "control",
+        "value": "0 1px 1px rgb(31 42 36 / 0.04)",
+        "purpose": "Pill buttons and selects."
+      },
+      {
+        "name": "segment-on",
+        "value": "0 1px 3px rgb(31 42 36 / 0.12)",
+        "purpose": "Selected segment in its sunk track."
+      },
+      {
+        "name": "over-map-callout",
+        "value": "0 2px 8px rgb(0 0 0 / 0.18)",
+        "purpose": "Settlement callouts on terrain."
+      },
+      {
+        "name": "over-map-float",
+        "value": "0 8px 30px rgb(0 0 0 / 0.22)",
+        "purpose": "Hover card on terrain."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-state",
+        "value": "150ms ease-out",
+        "purpose": "Border and background colour on pill controls."
+      },
+      {
+        "name": "playback-glide",
+        "value": "figures interpolate between years during playback",
+        "purpose": "People glide rather than jump while playing."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "laptop",
+        "value": "1366px"
+      },
+      {
+        "name": "narrow",
+        "value": "1100px"
+      },
+      {
+        "name": "stacked",
+        "value": "760px"
+      }
+    ],
+    "openQuestions": [
+      {
+        "topic": "display-face",
+        "status": "decided",
+        "note": "Display: Alegreya Bold (brand, card titles, year). Body and data: system-ui."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Play pill; the one coloured control.",
+      "html": "<button class=\"ds-btn ds-btn-primary\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" aria-hidden=\"true\"><path d=\"M4 2.5v11l9-5.5z\" fill=\"currentColor\"/></svg>Play</button>",
+      "css": ":host{--ground:#f1eee5;--surface:#fbfaf6;--sunk:#ebe7dc;--hair:#e1dccf;--ink:#1f2a24;--muted:#5f675f;--accent:#1f6f4a;--accent-ink:#fff;--shadow:0 1px 2px rgb(31 42 36 / 0.05),0 6px 20px rgb(31 42 36 / 0.07);font:13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);} .ds-btn{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--hair);border-radius:999px;padding:5px 12px;min-height:30px;cursor:pointer;box-shadow:0 1px 1px rgb(31 42 36 / 0.04);transition:border-color 150ms ease-out,background-color 150ms ease-out;display:inline-flex;align-items:center;gap:6px;} .ds-btn-primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:650;padding:6px 16px;} .ds-btn-primary:hover{background:#185c3d;} .ds-btn-primary:active{background:#185c3d;} .ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Quiet ivory pill for Open file and other secondary actions.",
+      "html": "<button class=\"ds-btn\">Open file</button>",
+      "css": ":host{--ground:#f1eee5;--surface:#fbfaf6;--sunk:#ebe7dc;--hair:#e1dccf;--ink:#1f2a24;--muted:#5f675f;--accent:#1f6f4a;--accent-ink:#fff;--shadow:0 1px 2px rgb(31 42 36 / 0.05),0 6px 20px rgb(31 42 36 / 0.07);font:13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);} .ds-btn{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--hair);border-radius:999px;padding:5px 12px;min-height:30px;cursor:pointer;box-shadow:0 1px 1px rgb(31 42 36 / 0.04);transition:border-color 150ms ease-out,background-color 150ms ease-out;display:inline-flex;align-items:center;gap:6px;} .ds-btn:hover{border-color:#b9c9bd;} .ds-btn:active{background:var(--sunk);} .ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "custom",
+      "refersTo": "segmented",
+      "description": "Colour people by: exactly one option on.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\"><button role=\"radio\" aria-checked=\"true\">Philosophy</button><button role=\"radio\" aria-checked=\"false\">Hunger</button><button role=\"radio\" aria-checked=\"false\">Health</button></div>",
+      "css": ":host{--ground:#f1eee5;--surface:#fbfaf6;--sunk:#ebe7dc;--hair:#e1dccf;--ink:#1f2a24;--muted:#5f675f;--accent:#1f6f4a;--accent-ink:#fff;--shadow:0 1px 2px rgb(31 42 36 / 0.05),0 6px 20px rgb(31 42 36 / 0.07);font:13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);} .ds-seg{display:inline-flex;background:var(--sunk);border-radius:999px;padding:3px;gap:2px;} .ds-seg button{font:inherit;border:0;background:transparent;border-radius:999px;min-height:26px;padding:3px 12px;color:var(--muted);cursor:pointer;} .ds-seg button:hover{color:var(--ink);} .ds-seg button:active{background:rgb(251 250 246 / 0.6);} .ds-seg button[aria-checked=true]{background:var(--surface);color:var(--ink);font-weight:650;box-shadow:0 1px 3px rgb(31 42 36 / 0.12);} .ds-seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
+    },
+    {
+      "name": "Mix Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Landing-mix chip in the header summary; colour dot matches people on the map.",
+      "html": "<span class=\"ds-chip\"><i style=\"background:#e5484d\"></i>50% Communards</span> <span class=\"ds-chip ds-chip-synth\">estimated mix</span>",
+      "css": ":host{--ground:#f1eee5;--surface:#fbfaf6;--sunk:#ebe7dc;--hair:#e1dccf;--ink:#1f2a24;--muted:#5f675f;--accent:#1f6f4a;--accent-ink:#fff;--shadow:0 1px 2px rgb(31 42 36 / 0.05),0 6px 20px rgb(31 42 36 / 0.07);font:13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);} .ds-chip{display:inline-flex;align-items:center;gap:5px;background:var(--surface);border:1px solid var(--hair);border-radius:999px;padding:1px 9px 1px 6px;font-size:12.5px;} .ds-chip i{width:9px;height:9px;border-radius:50%;display:inline-block;} .ds-chip-synth{border-style:dashed;color:var(--muted);padding-left:9px;}"
+    },
+    {
+      "name": "Side Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Right-column card: title and control head, one-line note, content.",
+      "html": "<section class=\"ds-card\"><div class=\"ds-head\"><h2>Year 12</h2><button class=\"ds-info\" aria-label=\"About\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\"><circle cx=\"8\" cy=\"8\" r=\"6.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M8 7.2v4\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><circle cx=\"8\" cy=\"4.9\" r=\"1\" fill=\"currentColor\"/></svg></button></div><div class=\"ds-stats\"><div><b>214</b><small>people</small></div><div><b>3</b><small>settlements</small></div></div><p class=\"ds-note\">9 born · 3 died (3 old age)</p></section>",
+      "css": ":host{--ground:#f1eee5;--surface:#fbfaf6;--sunk:#ebe7dc;--hair:#e1dccf;--ink:#1f2a24;--muted:#5f675f;--accent:#1f6f4a;--accent-ink:#fff;--shadow:0 1px 2px rgb(31 42 36 / 0.05),0 6px 20px rgb(31 42 36 / 0.07);font:13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);} .ds-card{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:10px 14px;display:flex;flex-direction:column;gap:5px;width:320px;} .ds-head{display:flex;align-items:center;justify-content:space-between;} .ds-head h2{font-size:14px;font-weight:700;margin:0;letter-spacing:-0.005em;} .ds-info{width:22px;height:22px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center;} .ds-info:hover{color:var(--accent);background:var(--sunk);} .ds-info:active{background:var(--hair);} .ds-info:focus-visible{outline:2px solid var(--accent);outline-offset:2px;} .ds-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;} .ds-stats div{display:flex;flex-direction:column;} .ds-stats b{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15;} .ds-stats small{color:var(--muted);font-size:11px;} .ds-note{margin:0;color:var(--muted);font-size:11.5px;}"
+    },
+    {
+      "name": "Settlement Callout",
+      "kind": "custom",
+      "refersTo": "map-callout",
+      "description": "HTML label for a settlement ring over the map; founding year adds an emerald outline.",
+      "html": "<div class=\"ds-map\"><span class=\"ds-callout\"><b>S3</b> · 7 huts · 22 people</span><span class=\"ds-callout ds-new\"><b>S4</b> · 5 huts · <em>new</em></span></div>",
+      "css": ":host{--ground:#f1eee5;--surface:#fbfaf6;--sunk:#ebe7dc;--hair:#e1dccf;--ink:#1f2a24;--muted:#5f675f;--accent:#1f6f4a;--accent-ink:#fff;--shadow:0 1px 2px rgb(31 42 36 / 0.05),0 6px 20px rgb(31 42 36 / 0.07);font:13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);} .ds-map{background:#86b84e;padding:16px;border-radius:16px;display:flex;gap:10px;} .ds-callout{white-space:nowrap;font-size:11.5px;background:rgb(251 250 246 / 0.94);border-radius:8px;padding:3px 8px;box-shadow:0 2px 8px rgb(0 0 0 / 0.18);} .ds-callout b{font-weight:650;} .ds-new{outline:2px solid var(--accent);} .ds-new em{font-style:normal;color:var(--accent);font-weight:650;}"
+    },
+    {
+      "name": "Map Key",
+      "kind": "custom",
+      "description": "Always-on key bottom-left of the map; names every mark in words.",
+      "html": "<div class=\"ds-key\"><div class=\"ds-row\"><i class=\"ds-dot\" style=\"background:#1fb6d9\"></i>a person; colour = philosophy label</div><div class=\"ds-row\"><i class=\"ds-ring\"></i>settlement = 5+ huts within 2 tiles</div><div class=\"ds-row ds-terrain\"><span><i style=\"background:#1f7f9c\"></i>water</span><span><i style=\"background:#86b84e\"></i>grassland</span><span><i style=\"background:#3d7a3a\"></i>forest</span><span><i style=\"background:#d8b75a\"></i>farm plot</span></div></div>",
+      "css": ":host{--ground:#f1eee5;--surface:#fbfaf6;--sunk:#ebe7dc;--hair:#e1dccf;--ink:#1f2a24;--muted:#5f675f;--accent:#1f6f4a;--accent-ink:#fff;--shadow:0 1px 2px rgb(31 42 36 / 0.05),0 6px 20px rgb(31 42 36 / 0.07);font:13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);} .ds-key{background:rgb(251 250 246 / 0.95);border-radius:12px;padding:8px 10px;box-shadow:var(--shadow);font-size:11.5px;display:grid;gap:5px;max-width:360px;} .ds-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;} .ds-dot{width:9px;height:9px;border-radius:50%;border:1px solid var(--ink);display:inline-block;} .ds-ring{width:13px;height:13px;border-radius:50%;border:2px solid #fffbf0;background:#86b84e;box-shadow:0 0 0 1px rgb(0 0 0 / 0.2);display:inline-block;} .ds-terrain{gap:4px 10px;color:var(--muted);} .ds-terrain span{display:inline-flex;align-items:center;gap:4px;} .ds-terrain i{width:9px;height:9px;border-radius:3px;display:inline-block;}"
+    },
+    {
+      "name": "Big Year",
+      "kind": "custom",
+      "description": "Scrubber's current-year readout; the only emerald text.",
+      "html": "<div class=\"ds-year\"><span>Year</span><b>42</b><small>of 0–100</small></div>",
+      "css": ":host{--ground:#f1eee5;--surface:#fbfaf6;--sunk:#ebe7dc;--hair:#e1dccf;--ink:#1f2a24;--muted:#5f675f;--accent:#1f6f4a;--accent-ink:#fff;--shadow:0 1px 2px rgb(31 42 36 / 0.05),0 6px 20px rgb(31 42 36 / 0.07);font:13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);} .ds-year{display:flex;align-items:baseline;gap:6px;} .ds-year span{color:var(--muted);font-size:12px;} .ds-year b{font-size:30px;font-weight:750;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-0.02em;} .ds-year small{color:var(--muted);font-size:11px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Painted Tabletop",
+    "overview": "The run is a painted top-down battlemap laid on a calm ivory table. The world carries all the saturated colour: jittered grass greens, turquoise shallows darkening to deep water, canopy clusters with highlight and shadow (a few red-leaf trees), rock blobs, striped farm rows, wooden huts, and small outlined figures coloured by philosophy label. The chrome around it is ink on ivory, soft cards and pill controls, and it explains every mark in plain words where the mark sits: a one-line note, an axis title, a key, or an (i) tip.\n\nThe world refuses the grey developer dashboard: no dark slab, no neon series on black, no unlabelled numbers. Texture on the map comes from a hash of the tile position, so a map always paints the same way; the look gives the world character and the key keeps it exact. Any screenshot at 1280x800 has to explain itself without the person who took it.",
+    "keyCharacteristics": [
+      "Saturated colour lives in the data (terrain, labels, need ramp); the chrome is ivory, ink and one emerald.",
+      "Emerald marks two things only: what you can press, and the current year.",
+      "Every visual encoding has a key on screen, in words.",
+      "Soft, rounded, lightly lifted cards; pill-shaped controls.",
+      "Figures in tabular digits wherever numbers line up or change."
+    ],
+    "rules": [
+      {
+        "name": "The Data Owns Saturation Rule",
+        "body": "Saturated colour belongs to terrain, labels and the need ramp. Chrome stays ivory and ink; if a chrome element needs colour to be understood, it needs a word instead.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Jobs Rule",
+        "body": "Emerald means \"you can press this\" or \"this is the current year\". Nothing else in the chrome is emerald.",
+        "section": "colors"
+      },
+      {
+        "name": "The Neutral Shift Rule",
+        "body": "A change in the philosophy mix is neither good nor bad, so mix deltas are ink, never green or red.",
+        "section": "colors"
+      },
+      {
+        "name": "The Reserved White Rule",
+        "body": "Near-white on the map means a settlement ring or a person with no home. The need ramp's fine end is sky blue, never white.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Lift Rule",
+        "body": "Chrome on ivory uses the card shadow. Only elements floating over the painted map get a darker, neutral shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep chrome to ivory (#f1eee5, #fbfaf6, #ebe7dc), Forest Ink (#1f2a24) and Moss Muted (#5f675f).",
+      "Do reserve Emerald (#1f6f4a) for pressable controls and the current year.",
+      "Do put a key, axis title, note or (i) tip beside every encoding, so a 1280x800 screenshot explains itself.",
+      "Do use the card shadow (`--shadow`) and 16px radius for chrome panels, and full pills (999px) for controls and chips.",
+      "Do colour people with `labelColor` and the need ramp from src/palette.ts, so map, chips, legend and charts share one key.",
+      "Do derive any map texture from a hash of tile position, so the same run always paints the same map.",
+      "Do use tabular figures for numbers that align or change."
+    ],
+    "donts": [
+      "Don't bring back the grey or dark developer dashboard.",
+      "Don't colour mix deltas green or red; a shift in the mix is neither good nor bad.",
+      "Don't use near-white on the map for anything except settlement rings and homeless figures.",
+      "Don't use Emerald for decoration, headings, or status that cannot be pressed.",
+      "Don't draw people as plain dots; they are outlined figures.",
+      "Don't use hard offset shadows; lift is soft and ambient.",
+      "Don't add a display webfont until the open display-face question is answered."
+    ]
+  }
+}

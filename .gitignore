@@ -3,3 +3,5 @@ runs/
 node_modules/
 viewer/dist/
 .DS_Store
+viewer/screenshots/
+viewer/.impeccable/mocks/

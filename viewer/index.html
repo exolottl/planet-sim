@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planet viewer</title>
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#3fc1b0"/><path d="M5 9c3 1 4-2 7-1s3 3 6 2M4.5 14c3-1 5 2 8 1s4-2 6.5-1" stroke="#86b84e" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="12" cy="12" r="9" fill="none" stroke="#1f2a24" stroke-width="1.5"/></svg>
+        <b>Planet</b>
+      </div>
+      <label class="field run-field">
+        <select id="run" aria-label="Run to replay" aria-describedby="run-summary"></select>
+      </label>
+      <label class="btn ghost" title="Open a replay.json from disk, or drop one anywhere on the page">
+        Open file
+        <input id="file" type="file" accept=".json,application/json" hidden />
+      </label>
+      <p id="run-summary" class="summary"></p>
+      <div class="colorby">
+        <span class="field-label" id="colorby-label" title="What a person's colour on the map means">Colour by</span>
+        <div class="seg" role="radiogroup" aria-labelledby="colorby-label">
+          <button type="button" role="radio" data-mode="label" title="Colour = the person's philosophy label">Philosophy</button>
+          <button type="button" role="radio" data-mode="hunger" title="Blue = fed, red = starving">Hunger</button>
+          <button type="button" role="radio" data-mode="health" title="Blue = healthy, red = near death">Health</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="map-wrap" class="card map-card" aria-label="Map">
+        <div id="map"></div>
+        <div id="overlay" aria-hidden="true"></div>
+        <div id="nudge-ring" hidden aria-hidden="true"></div>
+        <section id="nudge" class="nudge" hidden aria-label="Nudge the run"></section>
+        <div id="map-key" class="key"></div>
+        <p class="map-hint">Drag to pan · scroll to zoom · double-click to fit · hover a person for details</p>
+        <div id="hover" hidden></div>
+        <div id="status" hidden></div>
+      </section>
+
+      <aside>
+        <section class="card year-card">
+          <div class="card-head">
+            <h2 id="year-title">Year 0</h2>
+            <button class="info" type="button" popovertarget="tip-year" aria-label="About these numbers"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="4.9" r="1" fill="currentColor"/></svg></button>
+          </div>
+          <div id="stats" class="stats"></div>
+          <p id="year-events" class="note"></p>
+          <div id="tip-year" popover class="tip">
+            Counts at the end of the chosen year. A <b>settlement</b> is 5 or more huts within 2 tiles of each other.
+            <b>Homeless</b> people have no hut yet. Events are the 360 days that end at this year.
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>Philosophy mix</h2>
+            <button class="info" type="button" popovertarget="tip-mix" aria-label="About philosophy labels"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="4.9" r="1" fill="currentColor"/></svg></button>
+          </div>
+          <p class="note">Label shares over time. Hover a row to spot those people on the map.</p>
+          <div class="chart-box">
+            <span class="axis-y">% of people</span>
+            <canvas id="mix-chart" aria-label="Share of people by label over time"></canvas>
+            <span class="axis-x">year</span>
+            <div class="readout" id="mix-readout" hidden></div>
+          </div>
+          <div class="legend-head"><span>Label</span><span>people</span><span>share</span><span title="Change in share since the landing year, in percentage points">vs landing</span></div>
+          <ul id="legend" class="legend"></ul>
+          <div id="tip-mix" popover class="tip">
+            A person's <b>label</b> is the archetype nearest to their value vector, worked out again every year.
+            Values shift through life, so a person can drift from the label they landed with (their <b>origin</b>) to another.
+            Labels nobody holds fold into one grey line under the list.
+          </div>
+        </section>
+
+        <section class="card grow">
+          <div class="card-head">
+            <h2>Trend</h2>
+            <select id="metric" aria-label="Metric to chart"></select>
+          </div>
+          <p id="metric-note" class="note"></p>
+          <div class="chart-box">
+            <span class="axis-y" id="metric-unit"></span>
+            <canvas id="chart" aria-label="Chosen metric over time"></canvas>
+            <span class="axis-x">year · click or drag to jump</span>
+            <div class="readout" id="chart-readout" hidden></div>
+          </div>
+          <div id="chart-legend" class="chart-legend"></div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="card scrub">
+      <div id="live-controls" class="live-controls" hidden></div>
+      <button id="play" class="btn primary" type="button">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path id="play-icon" d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+        <span id="play-text">Play</span>
+      </button>
+      <select id="speed" aria-label="Playback speed">
+        <option value="1">1 year/s</option>
+        <option value="2" selected>2 years/s</option>
+        <option value="5">5 years/s</option>
+        <option value="10">10 years/s</option>
+      </select>
+      <div class="timeline">
+        <canvas id="ticks" aria-hidden="true"></canvas>
+        <input id="year" type="range" min="0" max="0" step="1" value="0" aria-label="Year" />
+        <div class="tick-key">
+          <span><i class="sw found"></i>settlement founded</span>
+          <span><i class="sw lost"></i>settlement abandoned</span>
+          <span><i class="sw starve"></i>starvation deaths (bar height = count)</span>
+          <span class="keys">Space plays · ← → step a year</span>
+        </div>
+      </div>
+      <div class="year-big"><span>Year</span><b id="year-label">0</b><small id="year-of"></small></div>
+    </footer>
+
+    <div id="drop" hidden>Drop a replay.json to open it</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

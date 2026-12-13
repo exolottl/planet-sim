@@ -1,0 +1,106 @@
+# Value axes and philosophy archetypes.
+#
+# Every citizen carries one value per axis, from -1.0 to +1.0. A named philosophy is an archetype vector
+# that settlers start near (archetype + Gaussian noise, see `noise_sd`). Source: the design doc,
+# https://claude.ai/artifact/7NvsYgpisQck4WK6JUCJVn
+#
+# Axis order is fixed: archetype `values` lists one number per axis, in the order the axes appear here.
+# Changing the order or count of axes changes every run, so treat it as a breaking change.
+
+# Standard deviation of the noise added to an archetype vector when a settler is created, and to the
+# parents' mean vector when a child is born. Values are clamped to [-1, +1] afterwards.
+noise_sd = 0.1
+inherit_noise_sd = 0.05
+
+[[axes]]
+id = "self"
+name = "Self"
+neg = "Individual"
+pos = "Collective"
+
+[[axes]]
+id = "change"
+name = "Change"
+neg = "Tradition"
+pos = "Novelty"
+
+[[axes]]
+id = "power"
+name = "Power"
+neg = "Hierarchy"
+pos = "Equality"
+
+[[axes]]
+id = "time"
+name = "Time"
+neg = "Present"
+pos = "Future"
+
+[[axes]]
+id = "others"
+name = "Others"
+neg = "Competition"
+pos = "Cooperation"
+
+[[axes]]
+id = "nature"
+name = "Nature"
+neg = "Exploit"
+pos = "Steward"
+
+[[axes]]
+id = "faith"
+name = "Faith"
+neg = "Secular"
+pos = "Devout"
+
+[[axes]]
+id = "truth"
+name = "Truth"
+neg = "Empirical"
+pos = "Revealed"
+
+# These vectors are starting seeds only, confirmed by Pranav on 2026-12-13. Do not tune them.
+# A citizen's identity is its value vector. Its label is computed from the vector each year (the nearest
+# archetype in v0), so labels are open strings and may later name philosophies not listed here.
+
+#                  Self  Change Power  Time  Others Nature Faith Truth
+[[archetypes]]
+id = "communards"
+name = "Communards"
+values = [ 0.8,  0.0,  0.7,  0.3,  0.8,  0.3,  0.0,  0.0]
+
+[[archetypes]]
+id = "free_traders"
+name = "Free traders"
+values = [-0.8,  0.4, -0.2,  0.2, -0.6, -0.4,  0.0,  0.0]
+
+[[archetypes]]
+id = "keepers"
+name = "Keepers"
+values = [ 0.3, -0.8, -0.6,  0.0,  0.3,  0.2,  0.4,  0.0]
+
+[[archetypes]]
+id = "seekers"
+name = "Seekers"
+values = [-0.2,  0.9,  0.2,  0.6,  0.0,  0.0,  0.0, -0.6]
+
+[[archetypes]]
+id = "wardens"
+name = "Wardens"
+values = [ 0.4, -0.2,  0.0,  0.8,  0.4,  0.9,  0.0,  0.0]
+
+[[archetypes]]
+id = "ordainers"
+name = "Ordainers"
+values = [ 0.5, -0.3, -0.9,  0.2, -0.2, -0.3,  0.3,  0.0]
+
+[[archetypes]]
+id = "idolaters"
+name = "Idolaters"
+values = [ 0.5, -0.6, -0.8,  0.2,  0.4,  0.0,  0.9,  0.9]
+
+[[archetypes]]
+id = "solipsists"
+name = "Solipsists"
+values = [-0.9,  0.2,  0.4, -0.3, -0.8, -0.2, -0.2,  0.5]

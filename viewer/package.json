@@ -1,0 +1,19 @@
+{
+  "name": "planet-viewer",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "fixture": "node scripts/make-fixture.mjs"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vite": "^7.3.8"
+  },
+  "dependencies": {
+    "pixi.js": "^8.23.0"
+  }
+}
